@@ -276,6 +276,15 @@ where
     let header_file = header_file.as_ref();
 
     let mut cflags = vec![format!("--target={}", target)];
+    
+    // Add emscripten include paths when targeting emscripten
+    if target.contains("emscripten") {
+        if let Ok(emsdk) = env::var("EMSDK") {
+            cflags.push(format!("-I{}/upstream/emscripten/cache/sysroot/include", emsdk));
+            cflags.push(format!("-I{}/upstream/lib/clang/20/include", emsdk));
+        }
+    }
+    
     cflags.append(&mut add_cflags);
 
     //format!("-I{}", out_dir.parent().display()),

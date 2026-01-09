@@ -12,17 +12,17 @@ categories = ["api-bindings"]
 repository = "https://github.com/DelSkayn/rquickjs.git"
 
 
-[workspace]
-members = [
-    "sys",
-    "core",
-    "macro",
-    "examples/native-module",
-    "examples/module-loader",
-    "examples/rquickjs-cli",
-]
+# [workspace]
+# members = [
+#     "sys",
+#     "core",
+#     "macro",
+#     "examples/native-module",
+#     "examples/module-loader",
+#     "examples/rquickjs-cli",
+# ]
 
-[workspace.dependencies]
+# [workspace.dependencies]
 rquickjs-core = { version = "0.9.0", path = "core" }
 rquickjs-macro = { version = "0.9.0", path = "macro" }
 rquickjs-sys = { version = "0.9.0", path = "sys" }
@@ -31,8 +31,8 @@ rquickjs = { version = "0.9.0", path = "./" }
 [dependencies]
 indexmap-rs = { package = "indexmap", version = "2", optional = true }
 either-rs = { package = "either", version = "1", optional = true }
-rquickjs-core = { workspace = true }
-rquickjs-macro = { workspace = true, optional = true }
+rquickjs-core = { version = "0.9.0", path = "core" }
+rquickjs-macro = { version = "0.9.0", path = "macro", optional = true }
 
 
 [features]
